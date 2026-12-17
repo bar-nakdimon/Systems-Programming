@@ -1,4 +1,4 @@
-# Systems Programming in C & x86-64
+# Systems Programming
 
 [![build](https://github.com/bar-nakdimon/Systems-Programming/actions/workflows/build.yml/badge.svg)](https://github.com/bar-nakdimon/Systems-Programming/actions/workflows/build.yml)
 ![C](https://img.shields.io/badge/language-C-00599C)
