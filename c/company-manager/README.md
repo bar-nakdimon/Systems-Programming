@@ -1,12 +1,24 @@
-# Company manager
+# Company Manager
 
-`company_manager.c` is an interactive manager of workers, projects and project features: pointers, dynamic arrays with `calloc`/`realloc`, a linked list of features, and freeing everything on exit.
+An interactive program that manages workers, projects and project features: join or leave the company, open and join projects, add and remove features.
 
-`samples/session.txt` is a sample input session.
+## What it exercises
 
-## Sample output (excerpt)
+- Dynamic arrays with `calloc`, `realloc` and `free`
+- Linked lists (project features)
+- Keeping two-way references between workers and projects consistent
 
+## Run
+
+```sh
+make
+build/company_manager                                        # interactive
+build/company_manager < c/company-manager/samples/session.txt
 ```
+
+## Example
+
+```text
 Project: Kernel
 Workers in this project:
 - Alice

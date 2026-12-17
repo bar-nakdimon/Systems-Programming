@@ -1,16 +1,33 @@
-# x86-64 assembly
+# x86-64 Assembly
 
-AT&T syntax, linked with `gcc -no-pie`.
+Hand-written assembly in AT&T syntax, linked with `gcc`.
 
-- `guessing_game.s`: a number guessing game (stack frame, calls into libc, global data).
-- `pstring.s`: `pstrlen`, `swapCase`, `pstrijcpy`, `pstrcat` on length-prefixed strings.
-- `func_select.s`: `run_func`, which dispatches on an option number (31, 33, 34, 37) following the System V calling convention for arguments.
-- `run_pstring.c`: a small C driver added for this repository so the assembly can be run.
+## Programs
 
-## Sample output (excerpt)
+| File | What it does |
+|---|---|
+| `pstring.s` | `pstrlen`, `swapCase`, `pstrijcpy` and `pstrcat` on length-prefixed strings |
+| `func_select.s` | `run_func`: dispatches to the string functions by option (31, 33, 34, 37) |
+| `run_pstring.c` | C driver: reads two strings and an option |
+| `guessing_game.s` | Seeded number guessing game with an easy mode and double-or-nothing |
 
+## Run
+
+```sh
+make
+build/run_pstring < assembly/samples/pstring_33.txt
+build/guessing_game
 ```
-$ printf 'Hello World\n33\n' | run_pstring
+
+## Example
+
+Input `Hello World 33` (swap case):
+
+```text
 length: 5, string: hELLO
 length: 5, string: wORLD
 ```
+
+## Notes
+
+`pstrijcpy` expects indices and lengths below 128.

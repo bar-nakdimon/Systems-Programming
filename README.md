@@ -1,45 +1,54 @@
-# Systems Programming Exercises
+# Systems Programming in C & x86-64
 
-Exercises in C and x86-64 assembly on Linux.
+[![build](https://github.com/bar-nakdimon/Systems-Programming/actions/workflows/build.yml/badge.svg)](https://github.com/bar-nakdimon/Systems-Programming/actions/workflows/build.yml)
+![C](https://img.shields.io/badge/language-C-00599C)
+![Assembly](https://img.shields.io/badge/assembly-x86--64-6E4C13)
+![Linux](https://img.shields.io/badge/platform-Linux-333333)
 
-| Folder | What it does | Keywords |
+A collection of exercises exploring how programs work close to the machine: from registers, memory and caches to processes, files and signals.
+
+## Topics
+
+### Low level
+
+| Project | What it is | Concepts |
 |---|---|---|
-| [linux/processes](linux/processes/) | Child processes running a tournament and a directory sync | `fork`, `exec`, `wait`, `dup2` |
-| [linux/filesystem](linux/filesystem/) | Directory backup and a request-driven file editor | hard and symbolic links, `lseek`, file descriptors |
-| [linux/scheduling](linux/scheduling/) | Signal blocking and a CPU-scheduling simulation | `sigaction`, `sigprocmask`, `sigpending`, `kill`, `alarm`, `waitpid` |
-| [assembly](assembly/) | x86-64 guessing game and string functions | stack frames, calling convention |
-| [c/company-manager](c/company-manager/) | Company/project manager | pointers, linked lists, `calloc`, `realloc`, `free` |
-| [c/cache-simulator](c/cache-simulator/) | Set-associative LFU cache | bit operations, sets, lines, blocks, hit/miss |
+| [Assembly](assembly/) | Length-prefixed string library and a guessing game | stack frames, calling convention, AT&T syntax |
+| [Cache simulator](c/cache-simulator/) | Set-associative cache with LFU replacement | bit manipulation, sets, lines, blocks |
+| [Company manager](c/company-manager/) | Interactive manager of workers and projects | pointers, linked lists, dynamic memory |
 
-## Build and run
+### Operating system
 
-Requires Linux on x86-64 with `gcc` and `make`; `make valgrind` also requires Valgrind.
+| Project | What it is | Concepts |
+|---|---|---|
+| [Processes](linux/processes/) | Process tournament and directory synchronization | `fork`, `exec`, `wait`, `dup2` |
+| [Filesystem](linux/filesystem/) | Directory backup and request-driven file editing | hard and symbolic links, `lseek`, file descriptors |
+| [Signals and scheduling](linux/scheduling/) | CPU scheduler simulation and a focus mode | `sigaction`, `sigprocmask`, `kill`, `alarm` |
+
+## Quick start
+
+Requires Linux on x86-64 with `gcc` and `make`.
 
 ```sh
-make            # build everything into build/ (-Wall -Wextra -g)
+make            # build everything into build/
 make run        # run every program on its sample input
 make test       # cache simulator tests
-make valgrind   # the sample runs under Valgrind
+make valgrind   # sample runs under Valgrind (requires Valgrind)
 make clean
 ```
 
-## Changes made while preparing this repository
+## Layout
 
-Added: the Makefile, the sample inputs, the assembly driver, and the cache simulator changes listed in its README. Fixed memory-safety issues:
-
-- `file_processor.c`: bounded the read length and the inserted text to the buffer size.
-- `company_manager.c`: off-by-one in the project limit.
-- `focus_mode.c`: end of input no longer reads an uninitialized buffer.
-- `guessing_game.s`: bounded the `scanf` for the easy-mode answer.
-- `func_select.s`: zero-extend the two indices read by `scanf`.
-- `pstring.s`: `pstrcat` now null-terminates the result.
-
-## Known limitations
-
-- `pstrijcpy` compares bytes as signed, so it assumes ASCII indices and lengths below 128.
-- `guessing_game.s` does not set an exit status.
-- Round Robin children call `exit`, so redirected output is repeated unless stdout is line buffered (`stdbuf -oL`).
-- Round Robin has a startup race: a `SIGUSR1` delivered before the child reaches `pause` is lost.
-- Most programs assume well-formed input.
-
-Each folder has its own README with a description and sample output.
+```text
+.
+├── assembly/            x86-64 assembly and a C driver
+├── c/
+│   ├── cache-simulator/
+│   └── company-manager/
+├── linux/
+│   ├── filesystem/
+│   ├── processes/
+│   └── scheduling/
+├── scripts/             runs all programs on their samples
+└── Makefile
+```

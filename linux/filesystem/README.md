@@ -1,16 +1,33 @@
 # Filesystem
 
-- `backup.c` copies a directory tree: regular files become hard links, symbolic links are recreated, directories are created recursively.
-- `file_processor.c` runs requests against a data file: `R <start> <end>` reads a range, `W <offset> <text>` inserts text, `Q` quits. Results go to `read_results.txt`. Uses file descriptors and `lseek`.
+Working with files and directories through system calls.
 
-Files in `samples/` are sample data.
+## Programs
 
-## Sample output (excerpt)
+| File | What it does |
+|---|---|
+| `backup.c` | Copies a directory tree using hard links and recreates symbolic links |
+| `file_processor.c` | Runs read and insert requests on a data file with `lseek`, `read` and `write` |
 
+## Run
+
+```sh
+make
+build/backup <source> <backup>                 # <backup> must not exist
+build/file_processor <data> <requests>         # edits <data> in place
 ```
-$ file_processor data.txt requests.txt
-$ cat read_results.txt data.txt
+
+Requests: `R <start> <end>` reads a range, `W <offset> <text>` inserts text, `Q` quits. Read results are written to `read_results.txt`.
+
+## Example
+
+Sample data `HelloSystemsWorld` with the requests in `samples/requests.txt`:
+
+```text
+read_results.txt:
 Hello
 Hello_Linux_
+
+data.txt:
 Hello_Linux_SystemsWorld
 ```
