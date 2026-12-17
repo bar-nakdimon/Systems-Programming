@@ -1,7 +1,7 @@
 // Constants, types and prototypes for the company/project manager.
 
-#ifndef EX_5_EX_5_H
-#define EX_5_EX_5_H
+#ifndef COMPANY_MANAGER_H
+#define COMPANY_MANAGER_H
 
 #define MAX_WORKERS 50
 #define MAX_PROJECTS 100
@@ -78,4 +78,4 @@ void organizeProjects(Project *projects[], Project *project , int projectCount);
 void organizeWorkers(Worker *workers[],Worker *worker, int workerCount);
 void freeAllAllocations(Worker *workers[], int *workerCount, Project *projects[], int *projectCount);
 
-#endif //EX_5_EX_5_H
+#endif // COMPANY_MANAGER_H

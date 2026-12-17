@@ -3,8 +3,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "Focus-Mode.c"
-#include "CPU-Scheduler.c"
+#include "focus_mode.c"
+#include "cpu_scheduler.c"
 
 int main(int argc, char *argv[]) {
     if (argc != 4) {

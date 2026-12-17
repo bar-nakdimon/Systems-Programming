@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "ex_5.h"
+#include "company_manager.h"
 
 int main(void){
     Worker *workers[MAX_WORKERS];
