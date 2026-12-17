@@ -31,21 +31,21 @@ run_func:
     push %rsi
     
     cmp $31,%rdi              # Compare the value in %rdi with 31
-    je pstrlen_choise         # Jump to pstrlen_choise if equal (31)
+    je pstrlen_choice         # Jump to pstrlen_choice if equal (31)
     cmp $33,%rdi              # Compare the value in %rdi with 33
-    je swapCase_choise        # Jump to swapCase_choise if equal (33)
+    je swapCase_choice        # Jump to swapCase_choice if equal (33)
     cmp $34,%rdi              # Compare the value in %rdi with 34
-    je pstrijcpy_choise       # Jump to pstrijcpy_choise if equal (34)
+    je pstrijcpy_choice       # Jump to pstrijcpy_choice if equal (34)
     cmp $37,%rdi              # Compare the value in %rdi with 37
-    je pstrcat_choise         # Jump to pstrcat_choise if equal (37)
+    je pstrcat_choice         # Jump to pstrcat_choice if equal (37)
 
-    invalid_choise:           # Label for invalid choice handling
+    invalid_choice:           # Label for invalid choice handling
         mov $print_invalid, %rdi   # Load the address of the print_invalid string into %rdi
         xor %rax, %rax              # Clear %rax (required for printf)
         call printf                # Call printf to print the invalid message
         jmp return                 # Jump to return label to exit the function
 
-    pstrlen_choise:            # Label for pstrlen choice
+    pstrlen_choice:            # Label for pstrlen choice
         mov %rsi, %rdi           # Move the value of %rsi (first string) into %rdi
         call pstrlen             # Call the pstrlen function (length of first string)
         mov %rax, %rsi           # Move the result (length) from %rax to %rsi
@@ -59,7 +59,7 @@ run_func:
         call printf               # Call printf to print the lengths of the two strings
         jmp return                # Jump to return label to exit the function
 
-    swapCase_choise:
+    swapCase_choice:
         # Pop pointers for the strings (pstr1 and pstr2)
         popq %r10             # Pop pstr1 pointer into %r10
         popq %r12             # Pop pstr2 pointer into %r12
@@ -104,7 +104,7 @@ run_func:
 
         jmp return                # Jump to return point
 
-    pstrijcpy_choise:
+    pstrijcpy_choice:
     # Allocate space on the stack for two unsigned integers (i and j)
     subq $16, %rsp            # Reserve 16 bytes on the stack (2 * 8 bytes for i and j)
 
@@ -164,7 +164,7 @@ run_func:
     jmp return                  # Jump to return point
 
 
-    pstrcat_choise:
+    pstrcat_choice:
     
     # Pop pointers for pstr1 and pstr2
     popq %rdi            # First argument for pstrcat (pstr1)
@@ -205,7 +205,7 @@ run_func:
     xor %rax, %rax             # Clear %rax for printf
     call printf                # Print updated pstr2 and its length
 
-    jmp return         # Jump to the end of 
+    jmp return         # Jump to the common exit
 
 
     return:

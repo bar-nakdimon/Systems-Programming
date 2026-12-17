@@ -1,4 +1,4 @@
-// Small tests for the cache simulator (added after submission).
+// Small tests for the cache simulator (added later).
 #include <assert.h>
 #include <stdio.h>
 #include "cache.h"

@@ -1,4 +1,4 @@
-// Runs a sample access sequence and prints hits and misses (added after submission).
+// Runs a sample access sequence and prints hits and misses (added later).
 #include <stdio.h>
 #include "cache.h"
 

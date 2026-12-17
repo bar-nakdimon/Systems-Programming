@@ -4,7 +4,7 @@ A set-associative cache: an offset is split into tag, set index and block offset
 
 Replacement policy: **LFU**. Every access increments the line's frequency and the line with the lowest frequency is evicted.
 
-Added after the original submission: real LFU counting (the counter was previously never incremented on a hit), hit/miss counters, `free_cache`, `main.c` and `test_cache.c`. `cache.h` was originally reconstructed from the `.c` file.
+Added later: real LFU counting (the counter was previously never incremented on a hit), hit/miss counters, `free_cache`, `main.c` and `test_cache.c`. `cache.h` was originally reconstructed from the `.c` file.
 
 The memory buffer passed to `read_byte` must have a size that is a multiple of the block size.
 

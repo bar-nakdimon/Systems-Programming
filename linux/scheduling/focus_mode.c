@@ -106,7 +106,7 @@ void runFocusMode(int numOfRounds, int duration) {
         if (sigismember(&pending, SIG_EMAIL)) {
             any_pending = 1;
             printf(" - Email notification is waiting.\n");
-            printf("[Outcome:] The TA announced: Everyone get 100 on the exercise!\n");
+            printf("[Outcome:] Your manager says: great work!\n");
         }
 
         // Handle reminder if it was pending

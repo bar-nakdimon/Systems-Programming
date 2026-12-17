@@ -94,13 +94,13 @@ game:
     # Compare the guess with the random number
     movl guess(%rip), %eax      # Load the value of guess into %eax
     cmp random_number, %eax     # Compare random_number with `guess`
-    jne inncorrect              # If not equal, jump to inncorrect
+    jne incorrect_guess              # If not equal, jump to incorrect_guess
 
 correct:
     incl victories              # Increment the victories count
     jmp double_or_nothing       # Jump to double_or_nothing section
 
-inncorrect:
+incorrect_guess:
     decl M                      # Decrement the number of remaining attempts
     movq $format_incorrect, %rdi # Load the incorrect message into %rdi
     xorq %rax, %rax             # Clear %rax
